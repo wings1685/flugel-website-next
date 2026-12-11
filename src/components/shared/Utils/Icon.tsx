@@ -10,11 +10,11 @@ const icons = {
 	arrow: 'circle-right',
 	code: 'code',
 } as const;
-type Icons = keyof typeof icons;
+export type Icons = keyof typeof icons;
 
 type Props = {
 	type: Icons;
-}
+};
 
 export default function Icon(props: DeepGuard<Props>) {
 	return (

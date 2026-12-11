@@ -32,30 +32,29 @@ export default function GlassButton({
 	const { navOpened$ } = useStore('navOpened');
 	const pathname = usePathname();
 
-	const handleClick = (e?: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-		if (e) {
-			e.preventDefault();
-			navOpened$.set(!navOpened$.get());
-		} else {
-			navOpened$.set(false);
-		}
-	};
 	const isActive = useMemo(() => {
 		if (!rest.href) return false;
 
 		return rest.href === pathname;
 	}, [ pathname, rest.href ]);
 
+	const handleClick = () => {
+		navOpened$.set(false);
+	};
+	const handleTouchEnd = () => {
+		navOpened$.set(!navOpened$.get());
+	};
+
 	if (as === 'a') {
 		return (
-			<Link href={ rest.href ?? '' } target={ rest.target } onClick={ () => handleClick() } className={ clsx('glass mini is_dark', { active: isActive }, rest.className) } data-testid={ testid ?? undefined}>
+			<Link href={ rest.href ?? '' } target={ rest.target } onClick={ handleClick } className={ clsx('glass mini is_dark', { active: isActive }, rest.className) } data-testid={ testid ?? undefined}>
 				{ children }
 			</Link>
 		)
 	}
 
 	return (
-		<div id={ rest.id ?? undefined } onClick={ e => handleClick(e) } className={ clsx('glass mini is_dark', rest.className) }>
+		<div id={ rest.id ?? undefined } onTouchEnd={ handleTouchEnd } className={ clsx('glass mini is_dark', rest.className) }>
 			{ children }
 		</div>
 	)
