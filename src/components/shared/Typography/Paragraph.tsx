@@ -1,11 +1,10 @@
 import clsx from "clsx";
-import type { DeepGuard } from "@/_global/types/types";
-import type { ParagraphAttributes, DivAttributes } from "@/_global/types/components";
+import type { DeepGuard, DomAttributes } from "@/_global/types/types";
 import "./Paragraph.sass";
 
-type Props = (ParagraphAttributes & {
+type Props = (DomAttributes['p'] & {
 	as?: 'p';
-}) | (DivAttributes & {
+}) | (DomAttributes['div'] & {
 	as: 'div';
 });
 

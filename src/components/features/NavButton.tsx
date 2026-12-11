@@ -3,11 +3,10 @@
 import clsx from "clsx";
 import { useStore } from "@/_global/piquo";
 import type { Months } from "@/_global/lib/shared";
-import type { DeepGuard } from "@/_global/types/types";
-import type { ButtonAttributes } from "@/_global/types/components";
+import type { DeepGuard, DomAttributes } from "@/_global/types/types";
 import "@/components/shared/Sections/Glass.sass";
 
-type Props = ButtonAttributes & {
+type Props = DomAttributes['button'] & {
 	month: Months;
 	name: string;
 };

@@ -1,9 +1,8 @@
 import clsx from "clsx";
-import type { DeepGuard } from "@/_global/types/types";
-import type { DivAttributes } from "@/_global/types/components";
+import type { DeepGuard, DomAttributes } from "@/_global/types/types";
 import "./Box.sass";
 
-export default function Box(props: DeepGuard<DivAttributes>) {
+export default function Box(props: DeepGuard<DomAttributes['div']>) {
 	return (
 		<div { ...props } className={ clsx('box', props.className) }>
 			{ props.children }

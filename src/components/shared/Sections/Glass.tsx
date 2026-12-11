@@ -1,17 +1,16 @@
 import clsx from "clsx";
 import { Section } from "./";
-import type { DeepGuard } from "@/_global/types/types";
-import type { DivAttributes, SectionAttributes } from "@/_global/types/components";
+import type { DeepGuard, DomAttributes } from "@/_global/types/types";
 import "./Glass.sass";
 
 type Props = {
 	mini?: boolean;
 	isDark?: boolean;
-} & ( | (DivAttributes & {
+} & ((DomAttributes['div'] & {
 	as?: 'div';
-}) | (SectionAttributes & {
-	as?: 'section';
-}) );
+}) | (DomAttributes['section'] & {
+	as: 'section';
+}));
 
 export default function Glass(props: DeepGuard<Props>) {
 	const Component = props.as === 'section' ? Section : props.as || 'div';

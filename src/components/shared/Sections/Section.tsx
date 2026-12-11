@@ -1,9 +1,8 @@
 import clsx from "clsx";
-import type { DeepGuard } from "@/_global/types/types";
-import type { SectionAttributes } from "@/_global/types/components";
+import type { DeepGuard, DomAttributes } from "@/_global/types/types";
 import "./Section.sass";
 
-export default function Section(props: DeepGuard<SectionAttributes>) {
+export default function Section(props: DeepGuard<DomAttributes['section']>) {
 	return (
 		<section { ...props } className={ clsx('section', props.className) }>
 			{ props.children }

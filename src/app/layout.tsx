@@ -1,10 +1,8 @@
 /* eslint-disable @next/next/no-page-custom-font */
 import { Footer, Header, Nav } from "@/components/shared/Sections";
 import { Bg } from "@/components/features";
-
 import type { ReactNode } from "react";
 import type { DeepGuard } from "@/_global/types/types";
-
 import "@/_global/styles/global.sass";
 
 type Props = {

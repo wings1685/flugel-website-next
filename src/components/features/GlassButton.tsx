@@ -6,17 +6,17 @@ import Link from "next/link";
 import clsx from "clsx";
 import { useStore } from "@/_global/piquo";
 import type { ReactNode } from "react";
-import type { DeepGuard } from "@/_global/types/types";
-import type { AsLink, AsDiv } from "@/_global/types/components";
+import type { DeepGuard, DomAttributes } from "@/_global/types/types";
 import "@/components/shared/Sections/Glass.sass";
 
 type Props = {
 	children: ReactNode;
-} & ( | (AsLink & {
+} & ((DomAttributes['a'] & {
+	as?: 'a';
 	href: string;
 	target?: '_blank';
 	testid?: string;
-}) | (AsDiv & {
+}) | (DomAttributes['div'] & {
 	as: 'div';
 	href?: never;
 	target?: never;
