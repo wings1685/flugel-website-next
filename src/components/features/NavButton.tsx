@@ -14,14 +14,12 @@ type Props = DomAttributes['button'] & {
 export default function NavButton(props: DeepGuard<Props>) {
 	const { selectedMonth$ } = useStore('selectedMonth');
 
-	const handleClick = (e: React.MouseEvent<HTMLButtonElement, MouseEvent>, key: Months) => {
-		e.preventDefault();
-
+	const handleClick = () => {
 		if (selectedMonth$.get()) return;
 
-		selectedMonth$.set(key);
+		selectedMonth$.set(props.month);
 	};
 	return (
-		<button onClick={ e => handleClick(e, props.month) } className={ clsx('glass mini is_dark btn_nav', props.className) } data-testid="btn-nav" data-month={ props.month }>{ props.name }</button>
+		<button type="button" onClick={ handleClick } className={ clsx('glass mini is_dark btn_nav', props.className) } data-testid="btn-nav" data-month={ props.month }>{ props.name }</button>
 	)
 }
