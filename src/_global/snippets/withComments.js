@@ -1,3 +1,3 @@
 // コメント
-console.log('from Snippet.');
+// console.log('from Snippet.');
 // /コメント
