@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-page-custom-font */
+import fs from "fs";
 import { Footer, Header, Nav } from "@/components/shared/Sections";
 import { Bg } from "@/components/features";
 import type { ReactNode } from "react";
@@ -10,6 +11,8 @@ type Props = {
 }
 
 export default function RootLayout(props: DeepGuard<Props>) {
+	const snippet = fs.readFileSync(`src/_global/snippets/withComments.js`, 'utf8');
+
 	return (
 		<html lang="ja">
 			<head>
@@ -20,6 +23,7 @@ export default function RootLayout(props: DeepGuard<Props>) {
 				<link rel="preconnect" href="https://fonts.googleapis.com" />
 				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
 				<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+2:wght@400&display=swap" />
+				<script dangerouslySetInnerHTML={ { __html: snippet } } />
 			</head>
 			<body>
 				<Header />
